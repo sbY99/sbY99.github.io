@@ -29,7 +29,6 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Seungbin Yang",
-  "alternateName": "양승빈",
   "url": "https://sby99.github.io/",
   "image": "https://sby99.github.io/assets/profile.jpg",
   "jobTitle": "Ph.D. Student",
@@ -196,7 +195,6 @@
     color: var(--ink); font-size: clamp(2.3rem, 5vw, 3.05rem); line-height: 1.08;
     font-weight: 800; letter-spacing: -0.032em;
   }
-  h1 .ko { font-size: .42em; font-weight: 500; color: var(--faint); letter-spacing: 0; margin-left: .45em; vertical-align: .38em; }
   .lead {
     margin-top: 16px; color: var(--ink);
     font-size: 1.34rem; line-height: 1.5; font-weight: 500; letter-spacing: -0.015em;
@@ -205,6 +203,12 @@
   .hl { background: linear-gradient(transparent 60%, var(--hl) 0); padding: 0 .08em; color: var(--ink); font-weight: 650; }
   .bio { margin-top: 14px; display: grid; gap: 12px; max-width: 43em; }
   .bio p { text-wrap: pretty; }
+  .themes { list-style: none; display: grid; gap: 2px; margin-top: -6px; }
+  .themes li { position: relative; padding-left: 20px; text-wrap: pretty; }
+  .themes li::before {
+    content: ""; position: absolute; left: 5px; top: calc(.86em - 3px);
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
   .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -371,10 +375,16 @@
   <section class="hero" aria-label="About">
     <div>
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Ph.D. Student &middot; KAIST AI</p>
-      <h1>Seungbin Yang<span class="ko" lang="ko">양승빈</span></h1>
+      <h1>Seungbin Yang</h1>
       <p class="lead">I study <span class="hl">personalized agents in real environments</span>.</p>
       <div class="bio">
-        <p>Real environments keep changing, and real users rarely say everything they want. My work so far addresses this gap: <strong>interacting with live environments</strong> (<a href="LiveWeb-IE/">LiveWeb-IE</a>, <a href="ATR/">ATR</a>, <a href="IncompleteConditions/">tool-use feasibility</a>), <strong>personalizing from users&rsquo; raw histories</strong> (<a href="PersonaTrail/">PersonaTrail</a>), and <strong>judging safety in context</strong> (<a href="ExpGuard/">ExpGuard</a>, <a href="Membrane/">Membrane</a>). Currently, I am working on personalized deep research, personalized mobile agents, and theory of mind from egocentric video.</p>
+        <p>Real environments keep changing, and real users rarely say everything they want. My work so far addresses this gap:</p>
+        <ul class="themes">
+          <li><strong>Interacting with live environments</strong> (<a class="nw" href="LiveWeb-IE/">LiveWeb-IE</a>, <a href="ATR/">ATR</a>, <a class="nw" href="IncompleteConditions/">tool-use feasibility</a>)</li>
+          <li><strong>Personalizing from users&rsquo; raw histories</strong> (<a href="PersonaTrail/">PersonaTrail</a>)</li>
+          <li><strong>Judging safety in context</strong> (<a href="ExpGuard/">ExpGuard</a>, <a href="Membrane/">Membrane</a>)</li>
+        </ul>
+        <p>Currently, I am working on personalized deep research, personalized mobile agents, and theory of mind from egocentric video.</p>
         <p>I am an Integrated M.S.&ndash;Ph.D. student at <a href="https://gsai.kaist.ac.kr/">KAIST AI</a> (<a href="https://davian.kaist.ac.kr/">DAVIAN Lab</a>, advised by Prof. <a href="https://sites.google.com/site/jaegulchoo/">Jaegul Choo</a>). I was also an NLP researcher at <strong>Letsur</strong> (<span class="nw">2022&ndash;2026</span>), shipping production RAG and information-extraction systems.</p>
       </div>
       <div class="actions">

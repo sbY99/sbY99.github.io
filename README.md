@@ -37,7 +37,7 @@
 모든 내용은 `index.html` 하나에 있고 섹션 순서대로 배치되어 있다:
 상단 바 → 소개(버튼) → News → Publications → Experience / Education → Academic Service / Teaching & Mentoring.
 
-- 소개: 첫 문장이 전체 정체성(real environment에서의 개인화 에이전트), 다음 문단이 지금까지 연구의 흐름(논문 링크)과 "Currently, I am working on ..." 한 문장(현재 진행 중인 연구)이다. 짧게 유지한다.
+- 소개: 첫 문장이 전체 정체성(real environment에서의 개인화 에이전트), 그다음이 지금까지 연구의 흐름(항목별 bullet, 논문 링크), 그리고 "Currently, I am working on ..." 한 문장(현재 진행 중인 연구)이다. 짧게 유지한다.
 
 - 논문 번호: 학회 `C`, 저널 `J`, 프리프린트 `P`. 각 분류 안에서 오래된 논문부터 1번을 붙이고, 화면에는 최신 논문이 위로 오게 둔다. 새 논문은 다음 번호(예: `C5`)로 해당 그룹 맨 위에 넣는다.
 - 논문 추가: `Publications` 섹션의 `<article class="paper">` 블록 하나를 복사해서 수정
