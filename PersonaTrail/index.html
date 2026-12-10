@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PersonaTrail: Benchmarking Personalized Web Agents through Browsing Trails</title>
-  <meta name="description" content="PersonaTrail benchmarks personalized web agents that must infer preferences and recall past sessions from raw browsing histories; PACMem turns those histories into factual and preference memory.">
+  <meta name="description" content="PersonaTrail benchmarks personalized web agents that must infer preferences and recall past sessions from raw browsing histories. PACMem turns those histories into factual and preference memory.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PersonaTrail: Benchmarking Personalized Web Agents through Browsing Trails">
-  <meta property="og:description" content="PersonaTrail benchmarks personalized web agents that must infer preferences and recall past sessions from raw browsing histories; PACMem turns those histories into factual and preference memory.">
+  <meta property="og:description" content="PersonaTrail benchmarks personalized web agents that must infer preferences and recall past sessions from raw browsing histories. PACMem turns those histories into factual and preference memory.">
   <meta property="og:url" content="https://sby99.github.io/PersonaTrail/">
   <meta property="og:image" content="https://sby99.github.io/PersonaTrail/static/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -52,12 +52,12 @@
 <figure><img src="static/images/construction.webp" alt="PersonaTrail construction pipeline" loading="lazy"><figcaption>PersonaTrail construction pipeline.</figcaption></figure>
 <ul>
 <li><b>Raw browsing histories.</b> Each history is a sequence of browser events (timestamp, URL, interacted element, action) executed on real websites.</li>
-<li><b>Two tasks.</b> <i>Preference inference</i>: the missing preference must be inferred from recurring behavior. <i>Episodic grounding</i>: the agent must return to the page from a specific past session.</li>
+<li><b>Two tasks.</b> In <i>preference inference</i>, the agent infers a missing preference from recurring behavior. In <i>episodic grounding</i>, it returns to the page from a specific past session.</li>
 <li><b>2,524 queries</b> for 200 users over 317 websites in 23 domains, in single-hop and multi-hop (cross-site) settings.</li>
-<li>Evaluation runs in a managed open-web setting: before each round, recorded trajectories are replayed, and queries that can no longer be completed are excluded.</li>
+<li>Evaluation runs in a managed open-web setting. Before each round, recorded trajectories are replayed, and queries that can no longer be completed are excluded.</li>
 </ul></section>
 <section id="method"><h2>PACMem</h2>
-<p>Preference-Aware Contextual Memory keeps what memory-augmented web agents usually discard: what the user prefers and which pages they visited.</p>
+<p>Memory-augmented web agents usually discard what the user prefers and which pages they visited. Preference-Aware Contextual Memory (PACMem) keeps both.</p>
 <figure><img src="static/images/pacmem.webp" alt="PACMem overview" loading="lazy"><figcaption>PACMem organizes raw browsing history into factual and preference memory, then retrieves and reranks task-relevant entries at inference time.</figcaption></figure>
 <ol>
 <li><b>Trajectory segmentation.</b> An LLM splits the continuous history into goal-oriented segments.</li>

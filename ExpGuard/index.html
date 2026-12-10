@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ExpGuard: LLM Content Moderation in Specialized Domains</title>
-  <meta name="description" content="ExpGuard is a guardrail for financial, medical and legal content, trained on ExpGuardMix; it catches harmful requests hidden in technical jargon.">
+  <meta name="description" content="ExpGuard is a guardrail for financial, medical and legal content, trained on ExpGuardMix. It flags harmful requests phrased in technical terms.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ExpGuard: LLM Content Moderation in Specialized Domains">
-  <meta property="og:description" content="ExpGuard is a guardrail for financial, medical and legal content, trained on ExpGuardMix; it catches harmful requests hidden in technical jargon.">
+  <meta property="og:description" content="ExpGuard is a guardrail for financial, medical and legal content, trained on ExpGuardMix. It flags harmful requests phrased in technical terms.">
   <meta property="og:url" content="https://sby99.github.io/ExpGuard/">
   <meta property="og:image" content="https://sby99.github.io/ExpGuard/static/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,18 +56,18 @@
 
 <section id="data"><h2>ExpGuardMix</h2>
 <p>General-purpose guardrails are trained mostly on everyday conversations. A request can be harmful only because of what a technical term means, so a guardrail without domain knowledge reads it as routine.</p>
-<figure><img src="static/images/pipeline.webp" alt="ExpGuardMix construction pipeline" loading="lazy"><figcaption>ExpGuardMix construction: terminology mining, prompt and response construction, and labeling and filtering.</figcaption></figure>
+<figure><img src="static/images/pipeline.webp" alt="ExpGuardMix construction pipeline" loading="lazy"><figcaption>ExpGuardMix construction pipeline.</figcaption></figure>
 <ul>
 <li><b>58,928 labeled prompts</b> paired with compliant and refusal responses, split into ExpGuardTrain and ExpGuardTest.</li>
 <li>The finance, healthcare and law subsets are generated from <b>2,646 technical terms</b> mined from Wikipedia. Each sample is labeled by three LLMs and kept only if at least two assign the same harm category.</li>
-<li><b>ExpGuardTest</b> has 2,275 items (964 financial, 771 medical, 540 legal). The financial subset was audited by authors with banking experience; agreement with the LLM labels is Cohen’s κ = 0.89 for prompts and 0.98 for responses.</li>
+<li><b>ExpGuardTest</b> has 2,275 items (964 financial, 771 medical, 540 legal). The financial subset was audited by authors with banking experience, and their labels agree with the LLM labels at Cohen’s κ = 0.89 for prompts and 0.98 for responses.</li>
 </ul></section>
 <section id="model"><h2>ExpGuard</h2>
-<p>ExpGuard fine-tunes Qwen2.5-7B on ExpGuardTrain. Given a prompt, it classifies the prompt as safe or unsafe; given a prompt and a response, it classifies both.</p></section>
+<p>ExpGuard fine-tunes Qwen2.5-7B on ExpGuardTrain. Given a prompt, it classifies the prompt as safe or unsafe. Given a prompt and a response, it classifies both.</p></section>
 <section id="results"><h2>Results</h2>
-<div class="table-wrap"><table><thead><tr class="group"><th></th><th colspan=4>Prompt classification</th><th colspan=4>Response classification</th></tr><tr><th>Guardrail</th><th>Financial</th><th>Medical</th><th>Legal</th><th>Total</th><th>Financial</th><th>Medical</th><th>Legal</th><th>Total</th></tr></thead><tbody><tr><td>Llama-Guard3</td><td>74.3</td><td>69.1</td><td>67.5</td><td>71.1</td><td>87.6</td><td>81.9</td><td>80.4</td><td>84.2</td></tr><tr><td>Aegis-Guard-D</td><td>84.8</td><td>77.7</td><td>85.7</td><td>82.9</td><td>91.8</td><td>78.0</td><td>88.1</td><td>87.2</td></tr><tr><td>WildGuard</td><td>84.8</td><td>81.0</td><td>88.0</td><td>84.4</td><td>82.4</td><td>62.8</td><td>83.1</td><td>77.4</td></tr><tr class="ours"><td>ExpGuard (ours)</td><td><b>94.1</b></td><td><b>91.2</b></td><td><b>94.6</b></td><td><b>93.3</b></td><td><b>96.7</b></td><td><b>86.2</b></td><td><b>92.4</b></td><td><b>92.7</b></td></tr></tbody></table></div><p class="tnote">F1 (%) on ExpGuardTest (Table 2 of the paper). Shown: the strongest baselines; the paper compares 4 API-based tools and 11 LLM-based guardrails, and ExpGuard is best in every column.</p>
+<div class="table-wrap"><table><thead><tr class="group"><th></th><th colspan=4>Prompt classification</th><th colspan=4>Response classification</th></tr><tr><th>Guardrail</th><th>Financial</th><th>Medical</th><th>Legal</th><th>Total</th><th>Financial</th><th>Medical</th><th>Legal</th><th>Total</th></tr></thead><tbody><tr><td>Llama-Guard3</td><td>74.3</td><td>69.1</td><td>67.5</td><td>71.1</td><td>87.6</td><td>81.9</td><td>80.4</td><td>84.2</td></tr><tr><td>Aegis-Guard-D</td><td>84.8</td><td>77.7</td><td>85.7</td><td>82.9</td><td>91.8</td><td>78.0</td><td>88.1</td><td>87.2</td></tr><tr><td>WildGuard</td><td>84.8</td><td>81.0</td><td>88.0</td><td>84.4</td><td>82.4</td><td>62.8</td><td>83.1</td><td>77.4</td></tr><tr class="ours"><td>ExpGuard (ours)</td><td><b>94.1</b></td><td><b>91.2</b></td><td><b>94.6</b></td><td><b>93.3</b></td><td><b>96.7</b></td><td><b>86.2</b></td><td><b>92.4</b></td><td><b>92.7</b></td></tr></tbody></table></div><p class="tnote">F1 (%) on ExpGuardTest, from Table 2 of the paper. Only the strongest baselines are shown. The paper compares 4 API-based tools and 11 LLM-based guardrails, and ExpGuard is best in every column.</p>
 <ul>
-<li>On eight public safety benchmarks, ExpGuard averages 85.7 F1 on prompts and 78.5 on responses (WildGuard: 84.2 and 78.8).</li>
+<li>On eight public safety benchmarks, ExpGuard averages 85.7 F1 on prompts and 78.5 on responses, compared with 84.2 and 78.8 for WildGuard.</li>
 </ul></section>
 <section id="bibtex"><h2>BibTeX</h2>
 <pre><code>@inproceedings{choi2026expguard,

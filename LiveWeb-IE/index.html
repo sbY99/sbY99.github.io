@@ -54,13 +54,13 @@
 
 <section id="benchmark"><h2>LiveWeb-IE</h2>
 <p>Web information extraction (WIE) benchmarks are built from HTML snapshots captured at one point in time, while real websites keep changing their layout and DOM. LiveWeb-IE evaluates WIE systems directly on live websites.</p>
-<figure><img src="static/images/construction.webp" alt="LiveWeb-IE construction pipeline" loading="lazy"><figcaption>Dataset construction pipeline: website selection, page grouping by layout, query and value annotation, and human verification.</figcaption></figure>
+<figure><img src="static/images/construction.webp" alt="LiveWeb-IE construction pipeline" loading="lazy"><figcaption>Dataset construction pipeline.</figcaption></figure>
 <ul>
 <li><b>342 queries</b> over <b>15 permission-granted websites</b> in 8 domains, organized into 46 page groups with distinct layouts, covering 97 unique attributes.</li>
 <li>Queries target text, images and hyperlinks.</li>
-<li>Four task types by the number of attributes and the cardinality of their values: Type I (one attribute, single value), Type II (several attributes, single values), Type III (one attribute, a list of values), Type IV (several attributes, lists of values).</li>
+<li>Queries fall into four types. Type I asks for one attribute with a single value, Type II for several attributes with single values, Type III for one attribute with a list of values, and Type IV for several attributes with lists of values.</li>
 </ul></section>
-<section id="method"><h2>VGS: Visual Grounding Scraper</h2>
+<section id="method"><h2>Visual Grounding Scraper (VGS)</h2>
 <p>Instead of reading the full HTML, VGS first looks at the rendered page and then reads only the HTML that matters.</p>
 <figure><img src="static/images/vgs.webp" alt="VGS overview" loading="lazy"><figcaption>VGS narrows the observation space step by step before generating an XPath.</figcaption></figure>
 <ol>
@@ -70,11 +70,11 @@
 <li><b>XPath synthesis.</b> An XPath is written from the local HTML of the selected elements and reused on pages of the same group.</li>
 </ol></section>
 <section id="results"><h2>Results</h2>
-<div class="table-wrap"><table><thead><tr><th>Backbone</th><th>CoT</th><th>Reflexion</th><th>AutoScraper</th><th>VGS (ours)</th></tr></thead><tbody><tr><td>Gemini-2.5-Flash</td><td>20.53</td><td>22.39</td><td>22.02</td><td><b>43.44</b></td></tr><tr><td>GPT-4o-mini</td><td>20.63</td><td>17.47</td><td>21.85</td><td><b>35.85</b></td></tr><tr><td>GPT-4o</td><td>24.60</td><td>24.22</td><td>26.76</td><td><b>48.58</b></td></tr><tr class="sep"><td>Gemma-3-4B</td><td>5.98</td><td>10.35</td><td>11.57</td><td><b>16.30</b></td></tr><tr><td>Gemma-3-27B</td><td>16.65</td><td>17.47</td><td>19.04</td><td><b>30.79</b></td></tr><tr><td>Qwen-2.5-7B</td><td>11.67</td><td>14.53</td><td>16.04</td><td><b>21.74</b></td></tr><tr><td>Qwen-2.5-32B</td><td>17.74</td><td>20.28</td><td>21.61</td><td><b>35.05</b></td></tr><tr><td>Qwen-2.5-72B</td><td>22.06</td><td>18.36</td><td>23.28</td><td><b>38.77</b></td></tr></tbody></table></div><p class="tnote">Overall F1 (%) on LiveWeb-IE (Table 2 of the paper). Top: proprietary backbones, bottom: open-source. Human experts reach 86.60.</p>
+<div class="table-wrap"><table><thead><tr><th>Backbone</th><th>CoT</th><th>Reflexion</th><th>AutoScraper</th><th>VGS (ours)</th></tr></thead><tbody><tr><td>Gemini-2.5-Flash</td><td>20.53</td><td>22.39</td><td>22.02</td><td><b>43.44</b></td></tr><tr><td>GPT-4o-mini</td><td>20.63</td><td>17.47</td><td>21.85</td><td><b>35.85</b></td></tr><tr><td>GPT-4o</td><td>24.60</td><td>24.22</td><td>26.76</td><td><b>48.58</b></td></tr><tr class="sep"><td>Gemma-3-4B</td><td>5.98</td><td>10.35</td><td>11.57</td><td><b>16.30</b></td></tr><tr><td>Gemma-3-27B</td><td>16.65</td><td>17.47</td><td>19.04</td><td><b>30.79</b></td></tr><tr><td>Qwen-2.5-7B</td><td>11.67</td><td>14.53</td><td>16.04</td><td><b>21.74</b></td></tr><tr><td>Qwen-2.5-32B</td><td>17.74</td><td>20.28</td><td>21.61</td><td><b>35.05</b></td></tr><tr><td>Qwen-2.5-72B</td><td>22.06</td><td>18.36</td><td>23.28</td><td><b>38.77</b></td></tr></tbody></table></div><p class="tnote">Overall F1 (%) on LiveWeb-IE, from Table 2 of the paper. The first three backbones are proprietary and the rest are open-source. Human experts reach 86.60.</p>
 <ul>
 <li>VGS is the best method on every backbone. With GPT-4o, it exceeds AutoScraper by 36.28 F1 on Type III and 34.58 F1 on Type IV.</li>
-<li>Moving from snapshots to live pages hurts HTML-only methods: on SWDE pages whose values are unchanged online, F1 drops by 13.67 to 17.88 points for the baselines and by 8.15 to 8.63 for VGS (GPT-4o and Qwen-2.5-72B).</li>
-<li>The task is far from solved: the best VGS run is still 38.02 F1 below human experts.</li>
+<li>Moving from snapshots to live pages hurts HTML-only methods. On SWDE pages whose values are unchanged online, F1 drops by 13.67 to 17.88 points for the baselines and by 8.15 to 8.63 for VGS (GPT-4o and Qwen-2.5-72B).</li>
+<li>The best VGS run is still 38.02 F1 below human experts.</li>
 </ul></section>
 <section id="bibtex"><h2>BibTeX</h2>
 <pre><code>@inproceedings{yang2026livewebie,
